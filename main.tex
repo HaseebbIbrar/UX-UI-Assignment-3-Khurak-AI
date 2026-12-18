@@ -1,0 +1,266 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------------- Packages ----------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{pdflscape}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\setlist{itemsep=3pt,topsep=4pt}
+\captionsetup{font=small,labelfont=bf}
+
+\titleformat{\section}{\Large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small Assignment 3 -- UX/UI in AI-Based Android Apps \quad$\bullet$\quad Haseeb Ibrar \quad$\bullet$\quad Page \thepage}
+
+\begin{document}
+
+% ================= Title page =================
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\LARGE\bfseries Dr. A. Q. Khan Institute of Computer Sciences\\[4pt] and Information Technology\par}
+\vspace{6pt}
+{\large KICSIT, IST Kahuta Campus\par}
+\vspace{10pt}
+\rule{\textwidth}{1pt}
+\vspace{2.2cm}
+
+{\large\bfseries ASSIGNMENT NO. 3 -- THEORY ASSIGNMENT\par}
+\vspace{12pt}
+{\huge\bfseries Understanding and Applying UX/UI\\[6pt] in AI-Based Android Apps\par}
+\vspace{14pt}
+{\large\itshape App idea: Khurak AI -- a smart diet assistant for Pakistani food\par}
+\vspace{2.5cm}
+
+\begin{tabular}{|>{\bfseries}p{4cm}|p{7cm}|}
+\hline
+Submitted by & Haseeb Ibrar \\ \hline
+Roll number  & 242201063 \\ \hline
+Class        & BSCS-V (Fall 2026) \\ \hline
+Submitted to & Uzair Hassan \\ \hline
+Date         & 14 December 2026 \\ \hline
+\end{tabular}
+\vfill
+\end{titlepage}
+
+% ================= Table of contents =================
+\tableofcontents
+\newpage
+
+% ================= Introduction =================
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+A native Android app can have excellent code and still fail if people find it confusing, slow or unpleasant to use. User Experience (UX) and User Interface (UI) design decide whether an app feels helpful or frustrating. In AI-based apps this matters even more, because the app makes guesses and suggestions that users must understand and trust. This assignment explains UX and UI, presents an AI app idea called Khurak AI with three wireframes, analyses the ChatGPT Android app, and lists best practices for Android UI.
+
+% ================= Q1 =================
+\section{What are UX and UI, and how are they related?}
+\textbf{User Experience (UX)} is the whole experience a person has while using an app: how easy it is to reach their goal, how many steps it takes, whether they understand what is happening, and how they feel afterwards. UX designers study users, plan the flow between screens, decide what information appears first and test the design with real people.
+
+\textbf{User Interface (UI)} is the part of the app the user actually sees and touches: screens, buttons, icons, colours, typography, spacing and animations. In native Android, the UI is built with Jetpack Compose or XML layouts, usually following Google's Material Design guidelines.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3cm}LL}
+\toprule
+ & \textbf{UX (User Experience)} & \textbf{UI (User Interface)} \\
+\midrule
+Main question & Does the app solve the user's problem easily? & Does each screen look clear, consistent and attractive? \\
+Focus & Flow, structure, usability, user feelings & Visual elements, layout, interaction details \\
+Typical work & User research, personas, user journeys, wireframes, usability tests & Colour palette, typography, icons, components, high-fidelity mock-ups \\
+Android example & Logging a meal takes 2 taps instead of 6 & The ``Save meal'' button is large, high-contrast and always at the bottom \\
+Measured by & Task success, time on task, errors, satisfaction & Readability, consistency, visual appeal, accessibility checks \\
+\bottomrule
+\end{tabularx}
+\caption{UX compared with UI}
+\end{table}
+
+\textbf{How they are related:} UX is the plan and UI is how that plan is presented. A beautiful UI cannot save a confusing flow, and a well-planned flow feels poor if buttons are tiny or text is hard to read. A simple comparison is a car: UX is how easy and comfortable it is to drive; UI is the dashboard, steering wheel and controls. In practice the two are designed together and improved in the same test-and-refine cycle.
+
+% ================= Q2 =================
+\section{Why UX/UI is important in AI-based mobile apps}
+AI apps are different from normal apps because their output is not fixed: the same question can get different answers, and the AI can be wrong. Good UX/UI is what turns an uncertain AI model into a product people can rely on.
+\begin{itemize}
+\item \textbf{Building trust:} users need to know why the AI suggested something and how sure it is. Showing a confidence level or a short ``Why this?'' explanation makes AI decisions understandable instead of mysterious.
+\item \textbf{Recovering from AI mistakes:} an image model may confuse pulao with biryani. The UI must make correcting the AI quick (one tap on an alternative), otherwise users give up.
+\item \textbf{Setting the right expectations:} clear wording about what the AI can and cannot do prevents disappointment, for example ``General guidance, not medical advice'' in a diet app.
+\item \textbf{Reducing effort:} the main promise of AI is to save time. If the interface adds extra steps, menus or long forms, that benefit is lost.
+\item \textbf{Privacy and control:} AI apps often use photos, voice and personal data. Clear permission screens and easy controls to delete data make users comfortable sharing information.
+\item \textbf{Engagement and retention:} people keep using apps that feel helpful and personal; poor UX is one of the main reasons users uninstall an app soon after downloading it.
+\end{itemize}
+
+% ================= Q3 =================
+\section{Key principles of good UX and UI design}
+\subsection{UX principles}
+\begin{itemize}
+\item \textbf{User-centred design:} design for real users and their context (a student in a canteen, a mother cooking dinner), not for the developer.
+\item \textbf{Simplicity:} each screen should have one main purpose; remove anything that does not help the user's goal.
+\item \textbf{Consistency:} the same action looks and behaves the same everywhere, and the app follows Android conventions (back gesture, bottom navigation) so users do not have to relearn.
+\item \textbf{Feedback and visibility of system status:} every action gets a response, such as a loading indicator while the AI works and a confirmation after saving.
+\item \textbf{Error prevention and easy recovery:} ask before deleting, offer undo, and let users fix AI mistakes quickly.
+\item \textbf{Accessibility:} support screen readers (TalkBack), large text, good contrast and voice input so everyone can use the app.
+\end{itemize}
+\subsection{UI principles}
+\begin{itemize}
+\item \textbf{Visual hierarchy:} the most important information (calories left, the main button) is biggest and appears first.
+\item \textbf{Readable typography:} a small set of text sizes defined in sp units, with clear headings and short lines.
+\item \textbf{Colour and contrast:} a limited palette, enough contrast (at least 4.5:1 for normal text) and colour never used as the only signal.
+\item \textbf{Spacing and alignment:} consistent margins and an 8dp grid give a calm, organised look.
+\item \textbf{Touch-friendly controls:} buttons at least $48 \times 48$dp, with primary actions within easy reach of the thumb.
+\end{itemize}
+
+% ================= Q4 =================
+\section{My AI app idea: Khurak AI}
+\textbf{Khurak AI} (``khurak'' means diet in Urdu) is a native Android diet assistant designed for Pakistani users and Pakistani food. The user takes a photo of a meal or simply says what they ate in Urdu or English, and the app estimates calories and nutrients, tracks progress towards a goal, and suggests better meal choices based on the user's habits.
+
+\subsection{Who are the users?}
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.6cm}LL}
+\toprule
+User & \textbf{Needs} & \textbf{Main frustration today} \\
+\midrule
+University students (18--25) & Eat healthier on a small budget; quick logging between classes & Diet apps do not know roti, daal, biryani or canteen food \\
+Working parents & Plan healthy family meals; little time & Manual logging takes too long, so they stop after a few days \\
+People with health goals (e.g.\ weight loss, pre-diabetes) & Watch portions and sugar; simple guidance & English-only apps with Western portions and confusing charts \\
+\bottomrule
+\end{tabularx}
+\caption{Target users of Khurak AI}
+\end{table}
+
+\subsection{What problem does it solve?}
+Most popular calorie-tracking apps are built around Western food databases and require users to search, select and weigh every item by hand. For desi meals such as a plate of biryani or a paratha with chai, users must guess, and the long manual process makes most people stop logging within a week. Khurak AI removes this effort: one photo or one sentence is enough, local dishes and portion sizes (``1 plate'', ``2 rotis'') are understood, and advice is given in plain language in Urdu or English.
+
+% ================= Q5 =================
+\section{How AI improves the user experience in Khurak AI}
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.4cm}LL}
+\toprule
+AI feature & \textbf{How it works for the user} & \textbf{UX benefit} \\
+\midrule
+Photo food recognition & An on-device image model identifies dishes in a photo and estimates the portion & Logging takes seconds instead of minutes (efficiency) \\
+Voice input in Urdu / English & Speech-to-text plus language understanding turns ``Ek plate biryani aur thora raita'' into logged items & Hands-free, works for users who type slowly or have low literacy (accessibility) \\
+Personalised suggestions & Learns the user's favourite foods, budget and goal, then suggests a realistic next meal & Advice feels personal and practical, not generic (personalisation) \\
+Prediction and smart reminders & Learns usual meal times and reminds only when a meal is likely to be missing & Fewer annoying notifications; reminders at the right moment (prediction) \\
+Pattern insights & Finds habits such as ``40\% of calories after 9 pm'' & Turns data into one clear action the user can take \\
+Conversational AI coach & Users ask questions like ``Can I eat a mango?'' and get short answers using their own data & Help is one question away, with suggestion chips for quick follow-ups (smart suggestions) \\
+Smart grocery list & Builds a weekly shopping list from the meal plan & Connects planning to real life and saves time \\
+\bottomrule
+\end{tabularx}
+\caption{AI features and their effect on the user experience}
+\end{table}
+
+\subsection{Designing the AI so users trust it}
+\begin{itemize}
+\item \textbf{Show confidence:} the result says ``86\% sure'', so users know when to double-check.
+\item \textbf{Easy correction:} alternatives (Pulao, Fried rice, Search) are one tap away, and each correction helps the model learn the user's food.
+\item \textbf{Explain suggestions:} a ``Why this?'' link shows the reason, for example that lunch was heavy.
+\item \textbf{User stays in control:} suggestions have ``Add to plan'' and ``Not today'' buttons; nothing is changed automatically.
+\item \textbf{Privacy:} photos are processed on the device where possible, and users can delete their history at any time.
+\item \textbf{Safe limits:} health answers carry the note ``General guidance, not medical advice'' and suggest seeing a doctor for medical conditions.
+\end{itemize}
+
+\begin{landscape}
+\subsection{Wireframes of Khurak AI}
+{\centering
+\includegraphics[width=0.78\linewidth]{wireframes.png}
+\captionof{figure}{Low-fidelity wireframes of three main screens. Red numbers refer to the notes in Table~\ref{tab:notes}.}
+\par}
+\end{landscape}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{c>{\raggedright\arraybackslash}p{1.8cm}LL}
+\toprule
+\textbf{\#} & \textbf{Screen} & \textbf{Design decision} & \textbf{Principle / AI role} \\
+\midrule
+1 & Today & A progress ring shows calories left, with protein, carbs and fat bars & Visual hierarchy: the most important number is biggest \\
+2 & Today & AI dinner suggestion with a reason and ``Add to plan'' / ``Not today'' & Personalisation and user control; explainable AI \\
+3 & Today & Floating action button to log a meal from any time of day & Efficiency: the main task is one tap away (Material FAB) \\
+4 & All & Bottom navigation with four fixed destinations; active tab highlighted & Consistency and Android navigation conventions \\
+5 & Log meal & Photo recognition draws a box and label around the dish & AI efficiency; visible system status \\
+6 & Log meal & Confidence badge and one-tap alternatives & Trust and quick error recovery \\
+7 & Log meal & Voice input in Urdu or English with a live transcript & Accessibility and hands-free use \\
+8 & Coach & Weekly chart highlights late-night eating in colour and words & Prediction / pattern insight turned into one action \\
+9 & Coach & Chat answer uses the user's own data, with a safety note and suggestion chips & Smart suggestions; setting expectations \\
+\bottomrule
+\end{tabularx}
+\caption{Design decisions in the wireframes}
+\label{tab:notes}
+\end{table}
+
+% ================= Q6 =================
+\section{Critical analysis of a popular AI app: ChatGPT (Android)}
+ChatGPT by OpenAI is one of the most widely used AI apps on Android. It lets users chat with the AI by text, voice, images and files. The analysis below is based on using the app and on recent reviews of its features.
+
+\subsection{UX/UI features I like}
+\begin{itemize}
+\item \textbf{Very simple main screen:} one text box and a short list of suggestions. New users understand immediately what to do, which is a strong example of minimalism.
+\item \textbf{Streaming answers:} text appears word by word, which gives instant feedback that the AI is working instead of a long blank wait.
+\item \textbf{Voice mode inside the chat:} since late 2025, voice conversations happen inside the normal chat with a live transcript instead of a separate screen, so users can switch between speaking and typing without losing context \cite{sharma2025}. A reviewer wrote that ``it's instantly become ten times easier to use'' \cite{barlow2025}.
+\item \textbf{Multimodal input:} users can attach a photo or file, or use the camera, which suits mobile use where typing is slow.
+\item \textbf{Conversation history:} previous chats are kept in a side drawer, so users can continue earlier work, and conversations can continue on another device.
+\item \textbf{Familiar chat pattern:} message bubbles, copy and share buttons and the Android back gesture all behave as users expect.
+\end{itemize}
+
+\subsection{What could be improved}
+\begin{itemize}
+\item \textbf{Feature discoverability:} many features (tools, connected apps, settings for voice and memory) are hidden behind small icons or the ``+'' menu. New users may never find them. Short contextual tips or an optional guided tour would help.
+\item \textbf{Long answers on a small screen:} detailed responses can become long walls of text. A ``short answer'' option, collapsible sections or a summary at the top would make answers easier to scan on a phone.
+\item \textbf{Showing uncertainty:} answers usually look equally confident whether they are right or wrong. More visible sources, or a hint when the AI is unsure, would build trust and reduce the risk of users believing mistakes.
+\item \textbf{Organising history:} a long list of chats is hard to search. Folders, pinning or automatic grouping by topic would help heavy users.
+\item \textbf{Rough edges in new features:} reviews of the new voice mode reported that some voice features did not work reliably and that maps appeared as static images rather than links to a maps app \cite{barlow2025}. New features should be clearly marked as beta and fail gracefully.
+\item \textbf{Separation between areas:} news coverage of the 2026 voice and work features notes that chat and workspaces are still kept separate \cite{businesstoday2026}, which can make it unclear where a task is happening.
+\item \textbf{Local languages:} Urdu works, but voice and text quality for Roman Urdu and mixed Urdu--English speech could be improved for South Asian users.
+\end{itemize}
+
+% ================= Q7 =================
+\section{Five best practices for user-friendly and attractive UI in Android}
+\begin{enumerate}
+\item \textbf{Follow Material Design 3 and use standard components.} Use Jetpack Compose Material 3 components such as top app bars, navigation bars, cards, chips and floating action buttons. Users already know how they behave, they adapt to light and dark themes and to dynamic colour (Android 12 and later), and the app feels native rather than like a website.
+\item \textbf{Design for touch and the thumb.} Make every touch target at least $48 \times 48$dp with space between targets, and place the most important actions at the bottom of the screen, where the thumb reaches easily. Avoid small icon-only buttons for critical actions.
+\item \textbf{Build accessibility in from the start.} Define text sizes in sp so they follow the user's font setting, keep contrast at 4.5:1 or more, add \texttt{contentDescription} (or semantics in Compose) to images and icons for TalkBack, and never use colour as the only way to show meaning.
+\item \textbf{Keep the layout clear, consistent and adaptive.} Use one type scale, a small colour palette and an 8dp spacing grid. Support different screen sizes, foldables and landscape with responsive layouts, and handle edge-to-edge display and system bars correctly.
+\item \textbf{Give fast, visible feedback, especially for AI tasks.} Show progress indicators or skeleton screens while data or AI results load, confirm completed actions with a Snackbar that offers Undo, and use short, meaningful animations. Keep the main thread free so scrolling stays smooth.
+\end{enumerate}
+
+% ================= Conclusion =================
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+UX decides whether an app solves the user's problem easily, and UI decides how clearly and attractively that solution is presented. In AI-based Android apps both are essential, because users must understand, trust and correct an AI that can make mistakes. Khurak AI shows how AI features such as photo recognition, Urdu voice input, personalised suggestions and smart reminders can make a diet app faster and more personal, while confidence levels, easy corrections and clear explanations keep the user in control. The analysis of ChatGPT shows that even very popular AI apps can improve in discoverability, answer length and showing uncertainty. Following Android's Material Design, accessibility and feedback best practices is the most reliable way to turn a smart AI model into an app people enjoy using.
+
+% ================= References =================
+\begin{thebibliography}{9}
+\addcontentsline{toc}{section}{References}
+\bibitem{barlow2025} Barlow, G. (2025, November 26). \emph{ChatGPT's new voice integration feels like the missing piece in AI chat -- I've tried it, and it's almost perfect}. TechRadar. \url{https://www.techradar.com/ai-platforms-assistants/chatgpt/chatgpts-new-voice-integration-feels-like-the-missing-piece-in-ai-chat-ive-tried-it-and-its-almost-perfect}
+\bibitem{businesstoday2026} Business Today. (2026, September 24). \emph{ChatGPT can now handle work tasks by voice on your phone: Here's what you can do}. \url{https://www.businesstoday.in/technology/artificial-intelligence/story/chatgpt-can-now-handle-work-tasks-by-voice-on-your-phone-heres-what-you-can-do-557469-2026-09-24}
+\bibitem{sharma2025} Sharma, A. (2025, November 25). \emph{ChatGPT's Voice Mode moves into chats for faster, more natural conversations}. Android Authority. \url{https://www.androidauthority.com/chatgpt-voice-mode-in-chat-3619633}
+\bibitem{material3} Google. \emph{Material Design 3 guidelines}. \url{https://m3.material.io}
+\bibitem{androiddev} Android Developers. \emph{Accessibility and design guidance for Android apps}. \url{https://developer.android.com}
+\end{thebibliography}
+
+\end{document}
